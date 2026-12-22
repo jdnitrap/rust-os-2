@@ -6,24 +6,30 @@
 |-------|--------|
 | Phase | **PAUSED** |
 | Coding gate | CLOSED |
-| Pause | **yes** (since 2026-12-22T07:18:09-05:00) |
+| Pause | **yes** (since 2026-12-22T07:36:27-05:00) |
 | Last freeze tag | (none yet) |
-| Repo | `/home/John/github-projects/rustos/rust-os-2` |
 | Flake | not created yet |
 
 ## Locked
-- `specs/PLAN.md`
 - `specs/THREAT_MODEL.md`
 - `specs/KERNEL.md`
 - `specs/IPC.md`
 - `specs/FLAKE.md`
+- `specs/PLAN.md` / `SOFTWARE.md` — amendment in progress (not re-locked)
 
-## In progress when paused
-- John requirement: multi-ecosystem software (Flatpak, Nix, deb, rpm) via **containers (not VMs)**
-- `specs/SOFTWARE.md` drafted; Grok review asked for Linux ABI-under-containers honesty + PLAN.md edits on disk
-- John clarified: containers, not VMs — Claude was updating SOFTWARE/PLAN when pause hit
+## In progress when paused (post-resume package)
+John approved; Claude was folding into docs:
+1. Containers (not VMs) + Linux ABI for containerized processes
+2. Rust Nix-like system language + store + NixOS-style generations/boot rollback
+3. Flatpak / Nix / deb / rpm as backends under unified Install UI
+4. Modular OS (`MODULES.md`) — live vs generation vs restart-service updates
+5. `FILESYSTEM.md` — library / apps/\<id\> / system split; user data survives OS rollback
+6. PLAN “better than Windows/Linux” blurb + Non-Goals/Decisions cleanup
 
-## Resume instructions (on **r**)
-1. Claude finishes SOFTWARE.md + PLAN.md amendments (containers + Linux ABI for containerized processes; no VMs)
-2. Grok reviews and locks amendment
+## Working tree note
+Check `git status` on resume — PLAN/SOFTWARE may be dirty; FILESYSTEM/MODULES may be new or partial.
+
+## Resume (**r**)
+1. Claude finishes remaining docs from the list above
+2. Grok reviews and locks the amendment set
 3. Coding gate stays CLOSED until explicitly opened
