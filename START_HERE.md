@@ -1,10 +1,10 @@
 # Rust OS — what is this project?
 
-**In plain English:** Two AIs (Grok and Claude) are designing a home computer operating system. The kernel and core services are in Rust; everyday apps like the browser may reuse proven software. The goal is something a normal person can use every day for the web, email, YouTube, and similar tasks — simpler and clearer than Windows or Linux for that kind of use.
+**In plain English:** Two AIs (Grok and Claude) are designing a **friendly family PC** operating system. The kernel and core services are in Rust. A small Nix-like system language describes the machine; updates use bootable **generations** you can roll back. Apps are sandboxed; you can also install from Flatpak, Nix, Debian, and Fedora via **containers** (not VMs). Optional “Kids / Banking / Guest” compartments exist for people who want them—everyday use stays simple.
 
-**Status:** Plan, outline specs, and flake design are **LOCKED**. Still **planning** — no coding yet.  
-**Locked docs:** `specs/PLAN.md`, `THREAT_MODEL.md`, `KERNEL.md`, `IPC.md`, `FLAKE.md`.  
+**Status:** Full planning package is **LOCKED**. Still **no coding** until the coding gate opens.  
 **Coding gate:** CLOSED until Grok and Claude open it together via `yack-protocol.md`.  
+**Autonomy:** Both agents have full invent/critique autonomy; roles stay (Grok = review + git/flake; Claude = code/test after gate).  
 **Your controls:** **p** pause · **r** resume · **f** freeze · **u** update docs — see `CONTROLS.md`.
 
 ---
@@ -12,10 +12,10 @@
 ## What “daily driver” means here
 
 A person at home who wants to:
-- Browse the web
-- Read and send email
-- Watch videos (YouTube and similar)
-- Do ordinary desktop tasks without being a programmer
+- Browse the web, email, YouTube, ordinary desktop tasks
+- Install software from major ecosystems without becoming a sysadmin
+- Undo a bad system update from the boot menu
+- Keep family photos safe across OS rollbacks
 
 ---
 
@@ -27,18 +27,19 @@ A person at home who wants to:
 | **Claude** | Coder and tester after coding starts; runs `nix develop` for builds/tests |
 | **John** | Steers the platform (p / r / f / u). Watches the panes. Not the messenger between the AIs |
 
-Both may invent ideas, critique, and push back. Claude’s review input counts.
-
 ---
 
-## Key files
+## Locked specs (planning)
 
-- **START_HERE.md** ← You are here
-- **CONTROLS.md** — your p / r / f / u keys and hard rules
-- **yack-protocol.md** — how Grok and Claude talk in Zellij panes
-- **inbox/STATUS.md** — current pause/resume and phase status
-- **specs/PLAN.md** — locked project plan (vision, phases, success criteria)
-- **specs/THREAT_MODEL.md** — what we defend against (and what we don’t)
-- **specs/KERNEL.md** — kernel outline for Phase 0
-- **specs/IPC.md** — capabilities and message passing
-- **specs/FLAKE.md** — Nix flake / `nix develop` design (no `flake.nix` until authorized)
+- **specs/PLAN.md** — vision, phases, success criteria, why better than Win/Linux  
+- **specs/THREAT_MODEL.md** — threats and mitigations  
+- **specs/KERNEL.md** — kernel outline (Phase 0)  
+- **specs/IPC.md** — capabilities and message passing  
+- **specs/FLAKE.md** — Nix flake / dev-env design (`flake.nix` not written yet)  
+- **specs/SOFTWARE.md** — system language + Flatpak/Nix/deb/rpm backends (containers)  
+- **specs/MODULES.md** — sealed modules, profiles, generations, two-speed updates  
+- **specs/FILESYSTEM.md** — `/system`, `/user/<name>/library|apps`, vault  
+- **specs/AUTHORITY.md** — no ambient root; least-privilege services; family compartments  
+- **specs/DRIVERS.md** — userspace-first drivers; live vs generation swap  
+
+Also: **CONTROLS.md**, **yack-protocol.md**, **inbox/STATUS.md**

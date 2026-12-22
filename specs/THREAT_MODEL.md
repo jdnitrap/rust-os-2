@@ -46,6 +46,7 @@ We are **not** designing to defend against nation-state attackers with physical 
 - Apps can only open files they've been granted permission to.
 - No app has ambient access to system configuration or other user data.
 - Kernel enforces memory boundaries; a crash in one app doesn't cascade.
+- **System services run with minimal privileges** (no ambient root; see specs/AUTHORITY.md). A bug in network manager, updater, or compositor is sandboxed; can't become a system-wide exploit.
 
 ---
 

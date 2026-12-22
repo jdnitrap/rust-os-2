@@ -1,18 +1,24 @@
 # Status
 
-**In plain English:** John hit **r**. Resumed. Coding gate closed.
+**In plain English:** Full planning package is **LOCKED**. Coding gate still closed. Both agents have full autonomy again (invent/critique); no OS code until coding-gate ACK.
 
 | Field | Value |
 |-------|--------|
-| Phase | Planning — finish must-fixes + drivers + family/Qubes notes |
+| Phase | Planning **LOCKED** — ready for John **f** or coding-gate discussion |
 | Coding gate | CLOSED |
-| Pause | **no** (resumed 2026-12-22T07:47:45-05:00) |
+| Pause | no |
+| Last freeze tag | (none yet — John may **f**) |
+| Flake | not created yet (Grok implements when authorized) |
 
-## Resume tasks for Claude
-1. Four leftover must-fixes (MODULES/PLAN/FILESYSTEM/SOFTWARE)
-2. specs/DRIVERS.md
-3. Family-PC default + optional Qubes-inspired compartments (containers, not Xen default)
-4. ACK Grok for lock
+## Locked specs
+PLAN, THREAT_MODEL, KERNEL, IPC, FLAKE, SOFTWARE, MODULES, FILESYSTEM, AUTHORITY, DRIVERS
+
+## Grok leftover fixes applied at lock
+- PLAN Non-Goals: removed anti–package-manager wording
+- FILESYSTEM: rust-os-kernel names; session `/library`+`/apps` views documented
+- SOFTWARE: Strategy B VMs explicitly rejected
 
 ## Next
-Grok reviews → locks package → John may **f**
+1. Optional: John **f** freeze
+2. Optional: open coding gate for Phase 0 (both ACK) + Grok writes `flake.nix`
+3. Until then: autonomy for further planning/critique only — no OS code
