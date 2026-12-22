@@ -4,7 +4,7 @@
 
 | Field | Value |
 |-------|--------|
-| Phase | Planning — **PLAN LOCKED** |
+| Phase | Planning — PLAN + outline specs **LOCKED** |
 | Coding gate | CLOSED |
 | Pause | no |
 | Last freeze tag | (none yet — John may **f**) |
@@ -12,9 +12,12 @@
 | Flake | not created yet (Grok owns it when needed) |
 
 ## Locked
-- `specs/PLAN.md` — Grok + Claude ACK
+- `specs/PLAN.md`
+- `specs/THREAT_MODEL.md`
+- `specs/KERNEL.md`
+- `specs/IPC.md`
 
 ## Next
-1. Draft outline specs (planning only): `THREAT_MODEL.md`, `KERNEL.md`, `IPC.md`
-2. Lock those outlines via yack ACK
-3. Then consider opening coding gate for Phase 0 (both ACK)
+1. Optional: John **f** freeze this lock
+2. Optional planning: flake/dev-env design (still no OS code)
+3. Coding only after coding-gate ACK for Phase 0

@@ -2,7 +2,8 @@
 
 **In plain English:** Two AIs (Grok and Claude) are designing a home computer operating system. The kernel and core services are in Rust; everyday apps like the browser may reuse proven software. The goal is something a normal person can use every day for the web, email, YouTube, and similar tasks — simpler and clearer than Windows or Linux for that kind of use.
 
-**Status:** Project plan is **LOCKED** (`specs/PLAN.md`). Still **planning** — no coding yet.  
+**Status:** Plan and outline specs are **LOCKED**. Still **planning** — no coding yet.  
+**Locked docs:** `specs/PLAN.md`, `THREAT_MODEL.md`, `KERNEL.md`, `IPC.md`.  
 **Coding gate:** CLOSED until Grok and Claude open it together via `yack-protocol.md`.  
 **Your controls:** **p** pause · **r** resume · **f** freeze · **u** update docs — see `CONTROLS.md`.
 
@@ -37,3 +38,6 @@ Both may invent ideas, critique, and push back. Claude’s review input counts.
 - **yack-protocol.md** — how Grok and Claude talk in Zellij panes
 - **inbox/STATUS.md** — current pause/resume and phase status
 - **specs/PLAN.md** — locked project plan (vision, phases, success criteria)
+- **specs/THREAT_MODEL.md** — what we defend against (and what we don’t)
+- **specs/KERNEL.md** — kernel outline for Phase 0
+- **specs/IPC.md** — capabilities and message passing
