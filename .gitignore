@@ -1,0 +1,19 @@
+# Build artifacts
+**/target/
+target-bare-metal/
+*.o
+*.a
+*.rlib
+*.so
+*.elf
+*.img
+*.iso
+
+# Editor / OS
+.direnv/
+.envrc
+*.swp
+.DS_Store
+
+# Scratch
+*.tmp

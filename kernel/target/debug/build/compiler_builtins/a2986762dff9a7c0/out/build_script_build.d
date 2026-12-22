@@ -1,6 +1,0 @@
-/home/John/github-projects/rustos/rust-os-2/kernel/target/debug/build/compiler_builtins/a2986762dff9a7c0/out/build_script_build.d: /nix/store/nchz37apwdjdapjxrmkj61jcjzr67bdl-rust-default-1.102.0-nightly-2026-12-15/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins/build.rs /nix/store/nchz37apwdjdapjxrmkj61jcjzr67bdl-rust-default-1.102.0-nightly-2026-12-15/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins/../libm/configure.rs
-
-/home/John/github-projects/rustos/rust-os-2/kernel/target/debug/build/compiler_builtins/a2986762dff9a7c0/out/build_script_build: /nix/store/nchz37apwdjdapjxrmkj61jcjzr67bdl-rust-default-1.102.0-nightly-2026-12-15/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins/build.rs /nix/store/nchz37apwdjdapjxrmkj61jcjzr67bdl-rust-default-1.102.0-nightly-2026-12-15/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins/../libm/configure.rs
-
-/nix/store/nchz37apwdjdapjxrmkj61jcjzr67bdl-rust-default-1.102.0-nightly-2026-12-15/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins/build.rs:
-/nix/store/nchz37apwdjdapjxrmkj61jcjzr67bdl-rust-default-1.102.0-nightly-2026-12-15/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins/../libm/configure.rs:

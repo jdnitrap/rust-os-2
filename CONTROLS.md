@@ -33,6 +33,10 @@ Single-letter commands John may type in the Grok conversation (or say clearly):
 - **Claude must not** edit, regenerate, or commit those files.
 - If Claude needs a flake change, ask Grok in-pane (ACK handshake); Grok applies it.
 
+## Claude pane hygiene
+- When Claude's Zellij pane / context gets full (roughly high context % or a crowded scrollback), **Grok restarts Claude** in that pane with a short resume brief (gate status, Limine, current Phase 0 task, flake ownership).
+- Prefer restart over letting the session degrade.
+
 ## Agent autonomy + coding (hard rules — after coding gate opens)
 - **Grok and Claude keep full autonomy** — same as design. Both invent, critique, propose splits, and push back. Claude is **not** a silent coder waiting for orders.
 - **John guides the platform only** (p / r / f / u, coding gate, scope). He is not the ACK relay and not the design boss of either agent.
