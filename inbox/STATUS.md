@@ -1,24 +1,24 @@
 # Status
 
-**In plain English:** Full planning package is **LOCKED**. Coding gate still closed. Both agents have full autonomy again (invent/critique); no OS code until coding-gate ACK.
+**In plain English:** John hit **f**. This planning lock is **frozen**. Do not silently rewrite locked specs without a new review cycle.
 
 | Field | Value |
 |-------|--------|
-| Phase | Planning **LOCKED** — ready for John **f** or coding-gate discussion |
+| Phase | Planning **FROZEN** |
 | Coding gate | CLOSED |
 | Pause | no |
-| Last freeze tag | (none yet — John may **f**) |
-| Flake | not created yet (Grok implements when authorized) |
+| Last freeze tag | `freeze/planning-v1` (2026-12-22T07:50:27-05:00) |
+| Flake | not created yet |
 
-## Locked specs
-PLAN, THREAT_MODEL, KERNEL, IPC, FLAKE, SOFTWARE, MODULES, FILESYSTEM, AUTHORITY, DRIVERS
+## Frozen / locked specs
+Do not silently rewrite without review + new freeze:
+- PLAN, THREAT_MODEL, KERNEL, IPC, FLAKE
+- SOFTWARE, MODULES, FILESYSTEM, AUTHORITY, DRIVERS
 
-## Grok leftover fixes applied at lock
-- PLAN Non-Goals: removed anti–package-manager wording
-- FILESYSTEM: rust-os-kernel names; session `/library`+`/apps` views documented
-- SOFTWARE: Strategy B VMs explicitly rejected
+## Autonomy
+Full invent/critique OK. Changes to frozen specs need yack review cycle. No OS code until coding-gate ACK.
 
 ## Next
-1. Optional: John **f** freeze
-2. Optional: open coding gate for Phase 0 (both ACK) + Grok writes `flake.nix`
-3. Until then: autonomy for further planning/critique only — no OS code
+1. Propose opening Phase 0 coding gate (both ACK) when John wants
+2. Grok writes `flake.nix` when authorized / with coding gate
+3. Further design = amend via review, then optional new **f**

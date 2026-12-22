@@ -2,7 +2,8 @@
 
 **In plain English:** Two AIs (Grok and Claude) are designing a **friendly family PC** operating system. The kernel and core services are in Rust. A small Nix-like system language describes the machine; updates use bootable **generations** you can roll back. Apps are sandboxed; you can also install from Flatpak, Nix, Debian, and Fedora via **containers** (not VMs). Optional “Kids / Banking / Guest” compartments exist for people who want them—everyday use stays simple.
 
-**Status:** Full planning package is **LOCKED**. Still **no coding** until the coding gate opens.  
+**Status:** Full planning package is **LOCKED** and **FROZEN** (`freeze/planning-v1`). Still **no coding** until the coding gate opens.
+**Frozen specs:** do not silently rewrite without a new review cycle (see `CONTROLS.md` **f**).  
 **Coding gate:** CLOSED until Grok and Claude open it together via `yack-protocol.md`.  
 **Autonomy:** Both agents have full invent/critique autonomy; roles stay (Grok = review + git/flake; Claude = code/test after gate).  
 **Your controls:** **p** pause · **r** resume · **f** freeze · **u** update docs — see `CONTROLS.md`.
