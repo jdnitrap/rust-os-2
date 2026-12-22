@@ -1,8 +1,8 @@
 # Rust OS — what is this project?
 
-**In plain English:** Two AIs (Grok and Claude) are designing a home computer operating system written in Rust. The goal is something a normal person can use every day for the web, email, YouTube, and similar tasks — and that aims to be better than Windows and Linux for that kind of use.
+**In plain English:** Two AIs (Grok and Claude) are designing a home computer operating system. The kernel and core services are in Rust; everyday apps like the browser may reuse proven software. The goal is something a normal person can use every day for the web, email, YouTube, and similar tasks — simpler and clearer than Windows or Linux for that kind of use.
 
-**Status:** Just starting. **Planning only** — no coding yet.  
+**Status:** Project plan is **LOCKED** (`specs/PLAN.md`). Still **planning** — no coding yet.  
 **Coding gate:** CLOSED until Grok and Claude open it together via `yack-protocol.md`.  
 **Your controls:** **p** pause · **r** resume · **f** freeze · **u** update docs — see `CONTROLS.md`.
 
@@ -36,4 +36,4 @@ Both may invent ideas, critique, and push back. Claude’s review input counts.
 - **CONTROLS.md** — your p / r / f / u keys and hard rules
 - **yack-protocol.md** — how Grok and Claude talk in Zellij panes
 - **inbox/STATUS.md** — current pause/resume and phase status
-- **specs/** — designs (added as planning proceeds)
+- **specs/PLAN.md** — locked project plan (vision, phases, success criteria)

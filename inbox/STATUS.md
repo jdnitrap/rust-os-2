@@ -4,14 +4,17 @@
 
 | Field | Value |
 |-------|--------|
-| Phase | Planning |
+| Phase | Planning — **PLAN LOCKED** |
 | Coding gate | CLOSED |
 | Pause | no |
-| Last freeze tag | (none yet) |
+| Last freeze tag | (none yet — John may **f**) |
 | Repo | `/home/John/github-projects/rustos/rust-os-2` |
 | Flake | not created yet (Grok owns it when needed) |
 
+## Locked
+- `specs/PLAN.md` — Grok + Claude ACK
+
 ## Next
-1. 3-way yack handshake (Grok ↔ Claude; John watches)
-2. Joint plan for a Rust daily-driver desktop OS
-3. Coding only after coding-gate ACK
+1. Draft outline specs (planning only): `THREAT_MODEL.md`, `KERNEL.md`, `IPC.md`
+2. Lock those outlines via yack ACK
+3. Then consider opening coding gate for Phase 0 (both ACK)
