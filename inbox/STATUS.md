@@ -1,23 +1,26 @@
 # Status
 
-**In plain English:** John hit **r**. Agents are active again. Planning remains **frozen** at `freeze/planning-v1`. Coding gate still closed.
+**In plain English:** Grok implemented the flake. Coding gate is being opened for **Phase 0**. Planning specs stay frozen at `freeze/planning-v1`.
 
 | Field | Value |
 |-------|--------|
-| Phase | Planning **FROZEN** (resumed / standing by) |
-| Coding gate | CLOSED |
-| Pause | **no** (resumed 2026-12-22T07:52:14-05:00) |
+| Phase | Phase 0 starting |
+| Coding gate | **OPENING** (yack ACK in progress) |
+| Pause | no |
 | Last freeze tag | `freeze/planning-v1` |
-| Flake | not created yet |
-| GitHub | https://github.com/jdnitrap/rust-os-2 (public) |
+| Flake | `flake.nix` + `flake.lock` present (nightly-2026-12-15) |
+| Bootloader | **Limine** (proposed/locked for Phase 0) |
+| GitHub | https://github.com/jdnitrap/rust-os-2 |
 
-## Frozen / locked specs
-PLAN, THREAT_MODEL, KERNEL, IPC, FLAKE, SOFTWARE, MODULES, FILESYSTEM, AUTHORITY, DRIVERS — amend only via yack review + optional new **f**.
+## Frozen specs
+PLAN, THREAT_MODEL, KERNEL, IPC, FLAKE, SOFTWARE, MODULES, FILESYSTEM, AUTHORITY, DRIVERS — amend only via review.
 
-## Autonomy
-Full invent/critique OK. No OS code until coding-gate ACK.
+## Dev env notes
+- Enter: `nix develop` from repo root (Claude only for builds/tests).
+- If Rust nightly fetch fails DNS inside Nix sandbox, prefetch tarballs on the host first (Grok did this once).
+- `OVMF_CODE` / `OVMF_VARS` set in the shell.
 
-## Next (awaiting John)
-1. Open Phase 0 coding gate (both ACK), and/or
-2. Grok implements `flake.nix` when authorized
-3. Or further design amendments
+## Next
+1. Claude ACKs coding gate + Limine
+2. Claude scaffolds Phase 0 (boot → kernel → minimal shell) in QEMU
+3. Grok reviews via yack; owns git push + flake.lock bumps
