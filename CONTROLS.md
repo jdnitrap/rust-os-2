@@ -16,14 +16,16 @@ Single-letter commands John may type in the Grok conversation (or say clearly):
 - **Doc currency:** **Grok** keeps `inbox/STATUS.md`, freeze tag pointers, and resume pastes **up to date** after **p** / **r** / **f** / **u** and phase completions. Claude may propose doc fixes via yack. John typing **u** means: run that refresh now.
 
 ## Git
-- Repo: `/home/John/github-projects/rustos/rust-os-2` (local only)
-- **No GitHub / no remote** unless John explicitly adds one
+- Repo: `/home/John/github-projects/rustos/rust-os-2`
+- Remote: **https://github.com/jdnitrap/rust-os-2** (public; John authorized 2026-12-22)
 - Agents may `git add` / `git commit` locally when freezing or when John asks
+- Grok may `git push` to `origin` when publishing commits/tags John authorized
+- Prefer annotated tags for freezes (e.g. `freeze/planning-v1`)
 
 ## Nix flake
 - This project **uses a flake**: `/home/John/github-projects/rustos/rust-os-2/flake.nix`
 - Enter shell: `nix develop` (from `/home/John/github-projects/rustos/rust-os-2`)
-- Stays **local** with the git repo — no requirement to publish the flake to GitHub
+- Flake lives in this repo (also on GitHub with the project)
 - Expand packages/modules when the coding gate opens (either agent may open it via yack)
 
 ## Flake ownership (hard rule)
