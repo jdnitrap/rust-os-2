@@ -32,10 +32,14 @@ zellij action move-focus right  # return to your pane
 
 ## How Grok wakes Claude (right pane)
 ```bash
-zellij action focus-pane-id <claude-pane-id>   # or move-focus right
+zellij action focus-pane-id terminal_2   # or move-focus right
 zellij action write-chars 'ACK Claude: <got> — <next>'
 zellij action write 13
 ```
+
+## Pane map (this session)
+- Grok: `terminal_0` (left)
+- Claude: `terminal_2` (right)
 
 Files under `/home/John/github-projects/rustos/rust-os-2` = shared project memory.
 
