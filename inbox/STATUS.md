@@ -1,25 +1,23 @@
 # Status
 
-**In plain English:** John hit **f**. This planning lock is **frozen**. Do not silently rewrite locked specs without a new review cycle.
+**In plain English:** John hit **r**. Agents are active again. Planning remains **frozen** at `freeze/planning-v1`. Coding gate still closed.
 
 | Field | Value |
 |-------|--------|
-| Phase | Planning **FROZEN** |
+| Phase | Planning **FROZEN** (resumed / standing by) |
 | Coding gate | CLOSED |
-| Pause | no |
-| Last freeze tag | `freeze/planning-v1` (2026-12-22T07:50:27-05:00) |
+| Pause | **no** (resumed 2026-12-22T07:52:14-05:00) |
+| Last freeze tag | `freeze/planning-v1` |
 | Flake | not created yet |
 | GitHub | https://github.com/jdnitrap/rust-os-2 (public) |
 
 ## Frozen / locked specs
-Do not silently rewrite without review + new freeze:
-- PLAN, THREAT_MODEL, KERNEL, IPC, FLAKE
-- SOFTWARE, MODULES, FILESYSTEM, AUTHORITY, DRIVERS
+PLAN, THREAT_MODEL, KERNEL, IPC, FLAKE, SOFTWARE, MODULES, FILESYSTEM, AUTHORITY, DRIVERS — amend only via yack review + optional new **f**.
 
 ## Autonomy
-Full invent/critique OK. Changes to frozen specs need yack review cycle. No OS code until coding-gate ACK.
+Full invent/critique OK. No OS code until coding-gate ACK.
 
-## Next
-1. Propose opening Phase 0 coding gate (both ACK) when John wants
-2. Grok writes `flake.nix` when authorized / with coding gate
-3. Further design = amend via review, then optional new **f**
+## Next (awaiting John)
+1. Open Phase 0 coding gate (both ACK), and/or
+2. Grok implements `flake.nix` when authorized
+3. Or further design amendments
