@@ -17,3 +17,12 @@ target-bare-metal/
 
 # Scratch
 *.tmp
+
+# Firmware / local boot artifacts (do not commit)
+*.fd
+.ovmf_vars.fd
+*.img
+*.iso
+/esp/
+/iso_root/
+/build/
