@@ -3,16 +3,28 @@
 
 use core::panic::PanicInfo;
 
-// Limine Boot Protocol requests (placed in .limine_requests section)
-// The bootloader looks for this section and reads the requests
+// Limine Boot Protocol bootloader info request
+// The bootloader scans for this structure in the executable's requests section
+#[repr(C)]
+struct LimineBootInfoRequest {
+    id: [u64; 4],       // Request ID UUID (Limine bootloader info ID)
+    revision: u64,      // Revision
+    response: u64,      // Response pointer (NULL from kernel, filled by bootloader)
+}
+
+// Limine bootloader info request ID (UUID)
+const BOOTLOADER_INFO_ID_0: u64 = 0xf55038d8355af11a;
+const BOOTLOADER_INFO_ID_1: u64 = 0xa2a25f2a1b5f46a2;
+const BOOTLOADER_INFO_ID_2: u64 = 0x0000000000000000;
+const BOOTLOADER_INFO_ID_3: u64 = 0x0000000000000000;
+
 #[used]
 #[link_section = ".limine_requests"]
-pub static BOOTLOADER_INFO_REQUEST: [u8; 32] = [
-    0xb1, 0x1a, 0xf5, 0x55, 0x08, 0x38, 0xd8, 0x83,  // ID part 1
-    0xa2, 0x46, 0x5f, 0x1b, 0x2a, 0x5f, 0xa2, 0xa2,  // ID part 2
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // ID part 3 & 4
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  // Revision & response
-];
+pub static BOOTLOADER_INFO_REQUEST: LimineBootInfoRequest = LimineBootInfoRequest {
+    id: [BOOTLOADER_INFO_ID_0, BOOTLOADER_INFO_ID_1, BOOTLOADER_INFO_ID_2, BOOTLOADER_INFO_ID_3],
+    revision: 0,
+    response: 0,
+};
 
 #[used]
 #[link_section = ".limine_requests_end"]

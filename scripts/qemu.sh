@@ -17,13 +17,22 @@ if [ ! -f "$KERNEL_ELF" ]; then
     exit 1
 fi
 
-# 2. Create FAT32 boot image
-echo "[2/3] Creating FAT32 boot image..."
-# Create a standalone FAT32 filesystem image (bootable for UEFI)
-mkfs.fat -F 32 -C "$BOOT_IMG" 262144 >/dev/null 2>&1 || {
-    # Fallback: use dd + mkfs.fat
-    dd if=/dev/zero of="$BOOT_IMG" bs=1M count=256 2>/dev/null
-    mkfs.fat -F 32 "$BOOT_IMG" >/dev/null 2>&1
+# 2. Create proper EFI boot disk with MBR and FAT32 partition
+echo "[2/3] Creating EFI boot disk with partition..."
+# Use Python script to create MBR with EFI partition
+python3 "$REPO_ROOT/scripts/create_boot_disk.py" "$BOOT_IMG" >/dev/null 2>&1
+
+# Format the partition using losetup to handle the offset (1 MiB = 1048576 bytes)
+LOOP_DEV=$(sudo losetup -f --offset 1048576 --show "$BOOT_IMG") || {
+    echo "ERROR: losetup failed"
+    exit 1
+}
+
+# Format partition with FAT32
+sudo mkfs.fat -F 32 "$LOOP_DEV" >/dev/null 2>&1 || {
+    echo "ERROR: mkfs.fat failed"
+    sudo losetup -d "$LOOP_DEV" 2>/dev/null
+    exit 1
 }
 
 # 3. Mount and populate with limine
@@ -31,9 +40,14 @@ echo "[3/3] Installing bootloader..."
 
 # Use a temporary mount point
 MOUNT_POINT=$(mktemp -d)
-trap "sudo umount -l '$MOUNT_POINT' 2>/dev/null; rmdir '$MOUNT_POINT' 2>/dev/null" EXIT
+cleanup() {
+    sudo umount -l "$MOUNT_POINT" 2>/dev/null || true
+    rmdir "$MOUNT_POINT" 2>/dev/null || true
+    sudo losetup -d "$LOOP_DEV" 2>/dev/null || true
+}
+trap cleanup EXIT
 
-sudo mount -o loop "$BOOT_IMG" "$MOUNT_POINT"
+sudo mount "$LOOP_DEV" "$MOUNT_POINT"
 
 # Create EFI directory structure
 sudo mkdir -p "$MOUNT_POINT/EFI/BOOT"
