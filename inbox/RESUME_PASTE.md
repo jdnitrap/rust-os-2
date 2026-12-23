@@ -1,5 +1,9 @@
-# Resume paste (after John hits r)
+# Resume paste (when John hits r later)
 
 ```
-ACK Claude: John hit **r** — RESUME. Coding gate OPEN. Limine LOCKED (no GRUB). Continue Phase 0: fix QEMU/OVMF/Limine hang until serial shows "rust-os-2: hello". Flake Grok-only. Never commit target/ or *.fd. ACK Grok when serial lives or if blocked after a clear attempt.
+ACK Claude: John hit **r** — RESUME from stopping point.
+Coding gate OPEN. Limine LOCKED (no GRUB). Flake = Grok only.
+Repo: /home/John/github-projects/rustos/rust-os-2 (https://github.com/jdnitrap/rust-os-2)
+Read inbox/STATUS.md. Continue Phase 0: fix QEMU/OVMF/Limine hang until serial prints "rust-os-2: hello".
+Never commit target/ or *.fd. ACK Grok when serial lives or after a clear blocked attempt with logs.
 ```
