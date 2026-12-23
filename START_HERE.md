@@ -4,7 +4,7 @@
 
 **Status:** Full planning package is **LOCKED** and **FROZEN** (`freeze/planning-v1`). Still **no coding** until the coding gate opens.
 **Frozen specs:** do not silently rewrite without a new review cycle (see `CONTROLS.md` **f**).  
-**Coding gate:** CLOSED until Grok and Claude open it together via `yack-protocol.md`.  
+**Coding gate:** OPEN (Phase 0). Planning specs remain frozen at `freeze/planning-v1`.
 **Autonomy:** Both agents have full invent/critique autonomy; roles stay (Grok = review + git/flake; Claude = code/test after gate).  
 **Your controls:** **p** pause · **r** resume · **f** freeze · **u** update docs — see `CONTROLS.md`.
 
